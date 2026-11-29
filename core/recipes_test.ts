@@ -7,9 +7,9 @@ import {
 } from "@std/assert";
 import { yields } from "./terrain.ts";
 
-function resetState() {
-  const SEED = 121;
+const SEED = 121;
 
+function resetState() {
   const state: GameState = {
     seed: SEED,
     player: { x: 0, y: 0 },
@@ -50,6 +50,31 @@ Deno.test("cannot craft recipes when not enough materials", () => {
     apply(state, { type: "craft", recipe: recipe });
   }
   assertEquals(stateCopy, state);
+});
+
+Deno.test("crafting consumes exact amount of ingredients", () => {
+  const state = resetState();
+
+  // Create second GameState to hold expected inventory after crafting, one of each ingredient remaining
+  const expectedState: GameState = {
+    seed: SEED,
+    player: { x: 0, y: 0 },
+    inventory: [],
+    changedCells: [],
+    won: false,
+  };
+
+  for (const item of recipes[0].itemsNeeded) {
+    addToInventory(state, item.item, item.amount + 1);
+    addToInventory(expectedState, item.item, 1);
+  }
+  apply(state, { type: "craft", recipe: recipes[0] });
+  addToInventory(
+    expectedState,
+    recipes[0].craftedItem.item,
+    recipes[0].craftedItem.amount,
+  );
+  assertEquals(state.inventory, expectedState.inventory);
 });
 
 Deno.test("all materials needed to craft are obtainable", () => {

@@ -1,4 +1,8 @@
-# D3 starter
+# Squirrel's Snow Day
+
+[Link to the game](https://melanieramirez17.github.io/D3-CMPM121/)
+
+## D3 starter
 
 A walking skeleton: one thin slice of a game that works from end to end. The player moves gridwise over a big seeded world, with a game core that knows nothing about Phaser and a Phaser client that presents what the core reports. Assignment instructions are on Canvas.
 
@@ -6,7 +10,7 @@ Install [Deno](https://docs.deno.com/runtime/getting_started/installation/) and 
 
 ## D3 Target
 
-Squirrel is preparing for hibernation as winter approaches. The squirrel can only traverse through snow if they craft a scarf and they can traverse water once they have swim gear. The win condition is to craft a cozy nest and collecting acorns.
+Squirrel is preparing for hibernation as winter approaches by collecting food and materials. The squirrel can only traverse through snow if they craft a scarf and they can traverse water once they have a raft. The win condition is to craft a "super ultra cozy winter."
 
 ## Two folders, two rules
 
@@ -79,9 +83,15 @@ The commit hook and the GitHub Pages workflow both run `deno task ci`. See each 
 
 Read the first failing command in the output, fix what it reports, and rerun `deno task ci`. If a hook or tool stalls you, ask course staff with the failing command and its error text.
 
+## Adding a recipe
+
+Add recipe name, needed items for crafting, and what crafting produces to /core/recipe.ts
+
 ## Credits
 
 Tooling adapted from the [CMPM 121 Fall 2026 D2 starter](https://github.com/ucsc-cmpm-121-f26/d2-starter), with the Phaser setup following the instructor's E4 starter. Those repositories have no explicit repository license; no new license is assigned to that material. The D3 scaffold was instructor-directed and authored with Anthropic Claude agent assistance. Dependencies retain their respective licenses.
+
+Squirrel sprites by Charlotte Boren.
 
 ## Review bot
 

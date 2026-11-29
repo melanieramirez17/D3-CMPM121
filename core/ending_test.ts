@@ -2,7 +2,7 @@ import { assertEquals } from "@std/assert";
 import { apply, newGame, recipes } from "./mod.ts";
 
 const SEED = 121;
-Deno.test("won game", () => {
+Deno.test("crafting capstone wins game and prevents further actions", () => {
   const state = newGame(SEED);
   const capstone = recipes.find((recipe) => recipe.capstone);
   if (!capstone) throw new Error("No capstone recipe found");

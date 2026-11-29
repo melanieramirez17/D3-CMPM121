@@ -3,13 +3,14 @@
 import Phaser from "phaser";
 import type { Cell, GameEvent, GameState, Terrain } from "../../core/mod.ts";
 import { terrainAt } from "../../core/mod.ts";
+import squirrelSide from "../../assets/squirrel_side.png";
+//import squirrelBack from "../../assets/squirrel_back.png";
 
 export const CELL_SIZE = 32;
 const VIEW_WIDTH = 800;
 const VIEW_HEIGHT = 600;
 const WALK_MS = 120;
 const BUMP_MS = 60;
-const MARKER_COLOR = 0xf5e6a8;
 const BUMP_COLOR = 0xe0533d;
 const COLLECT_COLOR = 0x0CE244;
 const COLLECT_MS = 70;
@@ -40,7 +41,7 @@ export class GridView extends Phaser.Scene {
   private readonly seed: number;
   private readonly start: Cell;
   private ground!: Phaser.GameObjects.Graphics;
-  private marker!: Phaser.GameObjects.Arc;
+  private marker!: Phaser.GameObjects.Sprite;
 
   constructor(state: GameState) {
     super("grid");
@@ -48,10 +49,18 @@ export class GridView extends Phaser.Scene {
     this.start = { ...state.player };
   }
 
+  preload() {
+    this.load.image("squirrelSide", squirrelSide);
+  }
+
   create() {
     this.ground = this.add.graphics();
     const { x, y } = cellCenter(this.start);
-    this.marker = this.add.circle(x, y, CELL_SIZE * 0.35, MARKER_COLOR);
+
+    this.marker = this.add.sprite(x, y, "squirrelSide");
+    this.marker.setDisplaySize(CELL_SIZE, CELL_SIZE);
+
+    // TODO this.marker = this.add.circle(x, y, CELL_SIZE * 0.35, MARKER_COLOR);
     this.cameras.main.startFollow(this.marker, true, 0.2, 0.2);
     this.drawCellsAround(this.start);
     this.fitToDisplay();
@@ -117,7 +126,7 @@ export class GridView extends Phaser.Scene {
   private bump(at: Cell, toward: Cell): Promise<void> {
     const start = cellCenter(at);
     const target = cellCenter(toward);
-    this.marker.setFillStyle(BUMP_COLOR);
+    this.marker.setTint(BUMP_COLOR);
     return new Promise((done) => {
       this.tweens.add({
         targets: this.marker,
@@ -126,7 +135,7 @@ export class GridView extends Phaser.Scene {
         duration: BUMP_MS,
         yoyo: true,
         onComplete: () => {
-          this.marker.setFillStyle(MARKER_COLOR);
+          this.marker.clearTint();
           done();
         },
       });
@@ -135,17 +144,17 @@ export class GridView extends Phaser.Scene {
 
   // Gather animation
   private flash(color: number, duration: number): Promise<void> {
-    this.marker.setFillStyle(color);
+    this.marker.setTint(color);
     return new Promise((done) => {
       this.tweens.add({
         targets: this.marker,
-        scale: 1.2,
+        scale: this.marker.setDisplaySize(CELL_SIZE * 1.2, CELL_SIZE * 1.2),
         alpha: 0.1,
         duration: duration,
         yoyo: true,
         onComplete: () => {
-          this.marker.setFillStyle(MARKER_COLOR);
-          this.marker.setScale(1);
+          this.marker.clearTint();
+          this.marker.setDisplaySize(CELL_SIZE, CELL_SIZE);
           this.marker.setAlpha(1);
           done();
         },

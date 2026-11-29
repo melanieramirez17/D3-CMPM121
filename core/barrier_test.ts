@@ -55,6 +55,7 @@ Deno.test("shut before, open after, and gathering works inside", () => {
     type: "moved",
     from: { x: x, y },
     to: { x: x + 1, y },
+    direction: "east",
   }]);
 
   // gathering works inside

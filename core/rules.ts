@@ -27,7 +27,7 @@ export type Command =
 
 // Domain Event: https://martinfowler.com/eaaDev/DomainEvent.html
 export type GameEvent =
-  | { type: "moved"; from: Cell; to: Cell }
+  | { type: "moved"; from: Cell; to: Cell; direction: Direction }
   | { type: "blocked"; at: Cell; toward: Cell; terrain: Terrain }
   | {
     type: "gathered";
@@ -95,7 +95,7 @@ function move(state: GameState, direction: Direction): GameEvent[] {
   }
   state.player.x = to.x;
   state.player.y = to.y;
-  return [{ type: "moved", from, to }];
+  return [{ type: "moved", from, to, direction }];
 }
 
 function isChanged(state: GameState, cell: Cell) {

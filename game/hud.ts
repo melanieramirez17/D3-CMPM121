@@ -9,7 +9,7 @@ import { recipes } from "../core/recipe.ts";
 function element(id: string): HTMLElement {
   return document.getElementById(id)!;
 }
-
+// Put recipes and ingredients into left side hud
 for (const recipe of recipes) {
   const term = document.createElement("dt");
   // Capitalize first letter of the recipe

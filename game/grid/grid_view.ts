@@ -2,9 +2,12 @@
 // Input, the HUD, sound, and the order of events all live outside it.
 import Phaser from "phaser";
 import type { Cell, GameEvent, GameState, Terrain } from "../../core/mod.ts";
+import type { Direction } from "../../core/rules.ts";
 import { terrainAt } from "../../core/mod.ts";
-import squirrelSide from "../../assets/squirrel_side.png";
-//import squirrelBack from "../../assets/squirrel_back.png";
+import squirrelLeft from "../../assets/squirrel_left.png";
+import squirrelRight from "../../assets/squirrel_right.png";
+import squirrelBack from "../../assets/squirrel_back.png";
+import squirrelFront from "../../assets/squirrel_front.png";
 
 export const CELL_SIZE = 32;
 const VIEW_WIDTH = 800;
@@ -50,17 +53,19 @@ export class GridView extends Phaser.Scene {
   }
 
   preload() {
-    this.load.image("squirrelSide", squirrelSide);
+    this.load.image("squirrelLeft", squirrelLeft);
+    this.load.image("squirrelRight", squirrelRight);
+    this.load.image("squirrelBack", squirrelBack);
+    this.load.image("squirrelFront", squirrelFront);
   }
 
   create() {
     this.ground = this.add.graphics();
     const { x, y } = cellCenter(this.start);
 
-    this.marker = this.add.sprite(x, y, "squirrelSide");
+    this.marker = this.add.sprite(x, y, "squirrelLeft");
     this.marker.setDisplaySize(CELL_SIZE, CELL_SIZE);
 
-    // TODO this.marker = this.add.circle(x, y, CELL_SIZE * 0.35, MARKER_COLOR);
     this.cameras.main.startFollow(this.marker, true, 0.2, 0.2);
     this.drawCellsAround(this.start);
     this.fitToDisplay();
@@ -91,7 +96,7 @@ export class GridView extends Phaser.Scene {
     switch (event.type) {
       case "moved":
         this.drawCellsAround(event.to);
-        return this.walk(event.to);
+        return this.walk(event.to, event.direction);
       case "blocked":
         return this.bump(event.at, event.toward);
       case "gathered":
@@ -111,7 +116,21 @@ export class GridView extends Phaser.Scene {
     }
   }
 
-  private walk(to: Cell): Promise<void> {
+  private walk(to: Cell, direction: Direction): Promise<void> {
+    switch (direction) {
+      case ("north"):
+        this.marker.setTexture("squirrelBack");
+        break;
+      case ("south"):
+        this.marker.setTexture("squirrelFront");
+        break;
+      case ("east"):
+        this.marker.setTexture("squirrelRight");
+        break;
+      case ("west"):
+        this.marker.setTexture("squirrelLeft");
+        break;
+    }
     return new Promise((done) => {
       this.tweens.add({
         targets: this.marker,

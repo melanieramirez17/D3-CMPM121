@@ -17,6 +17,8 @@ body {
 }
 
 #title {
+  padding-top: 10px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
   text-align: center;
   color: var(--accent-color1);
 }
@@ -34,8 +36,6 @@ body {
   border-style: solid;
 
   box-shadow: 0px 0px 15px #7b9779, 10px 10px 5px var(--accent-color2);
-
-  /* box-shadow: 10px 10px 10px var(--accent-color2); */
 }
 
 #app {
@@ -97,8 +97,9 @@ body {
   align-self: start;
   padding: 4px 10px;
   color: inherit;
-  background: #7b9779;
+  background: #84a2a8;
   border: 1px solid #3a3f48;
+
   border-radius: 4px;
   cursor: pointer;
 }
@@ -143,8 +144,6 @@ body {
 #recipe button {
   margin: 2px;
   padding: 4px;
-  border: solid;
-  border-color: var(--accent-color2);
   color: var(--accent-color2);
   background-color: var(--text-color);
   border-radius: 6px;

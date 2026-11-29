@@ -31,9 +31,9 @@ function besideBarrier(barrier: Terrain): GameState {
 }
 
 Deno.test("shut before, open after, and gathering works inside", () => {
-  const state = besideBarrier("water");
+  const state = besideBarrier("lake");
   const { x, y } = state.player;
-  const opener = unlockedBy["water"];
+  const opener = unlockedBy["lake"];
   if (opener === null) {
     throw new Error("Terrain doesn't need a opener!");
   }
@@ -44,7 +44,7 @@ Deno.test("shut before, open after, and gathering works inside", () => {
     type: "blocked",
     at: { x, y },
     toward: { x: x + 1, y },
-    terrain: "water",
+    terrain: "lake",
   }]);
 
   // open after
@@ -64,6 +64,6 @@ Deno.test("shut before, open after, and gathering works inside", () => {
   if (gatherEvent.type !== "gathered") {
     throw new Error("Gather Event was expected");
   }
-  assertEquals(yields["water"].includes(gatherEvent.yield), true); // makes sure the item gathered is supposed to be gathered in the water
+  assertEquals(yields["lake"].includes(gatherEvent.yield), true); // makes sure the item gathered is supposed to be gathered in the lake
   assertEquals(gatherEvent.at, { x: x + 1, y }); // makes sure we gathered at the coords we started at
 });

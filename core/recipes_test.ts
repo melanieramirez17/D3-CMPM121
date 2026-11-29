@@ -52,6 +52,7 @@ Deno.test("cannot craft recipes when not enough materials", () => {
   assertEquals(stateCopy, state);
 });
 
+// Created to cover planted bug
 Deno.test("crafting consumes exact amount of ingredients", () => {
   const state = resetState();
 

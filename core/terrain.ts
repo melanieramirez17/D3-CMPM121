@@ -1,19 +1,19 @@
 // The world is a pure function of a seed and coordinates. Nothing here is stored,
 // so the world can be effectively unbounded while saved state stays small.
 
-export type Terrain = "meadow" | "forest" | "water" | "snow";
+export type Terrain = "meadow" | "forest" | "lake" | "snow";
 
 export const yields = {
   meadow: ["grass", "seed", "flower"],
   forest: ["branch", "acorn"],
-  water: ["reeds"],
+  lake: ["reeds"],
   snow: ["frozen berries"],
 };
 
 export const unlockedBy: Record<Terrain, string | null> = { // says what each terrain is unlocked by
   meadow: null,
   forest: null,
-  water: "raft",
+  lake: "raft",
   snow: "scarf",
 };
 
@@ -22,7 +22,7 @@ export function terrainAt(seed: number, x: number, y: number): Terrain {
   // Every game starts at the origin, so flatten the land there. Otherwise some
   // seeds would start inside a lake or walled into a pocket.
   const height = 0.5 + (raw - 0.5) * Math.min(1, Math.hypot(x, y) / 10);
-  if (height < 0.3) return "water";
+  if (height < 0.3) return "lake";
   if (height > 0.7) return "snow";
   return noise(seed + 2, x, y, 6) < 0.45 ? "forest" : "meadow";
 }

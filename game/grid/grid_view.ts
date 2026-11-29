@@ -22,7 +22,7 @@ const EMPTY_COLOR = 0xe0533d;
 const TERRAIN_COLORS: Record<Terrain, number> = {
   meadow: 0x819E6E,
   forest: 0x3C6B45,
-  water: 0x53A1C4,
+  lake: 0x53A1C4,
   snow: 0xD0E5EE,
 };
 

@@ -10,7 +10,7 @@ Install [Deno](https://docs.deno.com/runtime/getting_started/installation/) and 
 
 ## D3 Target
 
-Squirrel is preparing for hibernation as winter approaches by collecting food and materials. The squirrel can only traverse through snow if they craft a scarf and they can traverse water once they have a raft. The win condition is to craft a "super ultra cozy winter."
+Squirrel is preparing for hibernation as winter approaches by collecting food and materials. The squirrel can only traverse through snow if they craft a scarf and they can traverse lakes once they have a raft. The win condition is to craft a "super ultra cozy winter."
 
 ## Two folders, two rules
 

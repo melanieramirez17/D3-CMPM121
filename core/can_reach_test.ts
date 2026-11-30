@@ -3,7 +3,7 @@ import { assert, assertEquals } from "@std/assert";
 import { recipes } from "./recipe.ts";
 import { assertNotEquals } from "@std/assert";
 
-Deno.test("real table gives tracer's answer", () => {
+Deno.test("all recipes in the real table are reachable", () => {
   const recipeTest = cantReach(recipes);
   assertEquals(recipeTest, []); // make sure that nothing is unreachable
 });
